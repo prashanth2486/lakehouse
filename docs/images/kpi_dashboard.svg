@@ -1,0 +1,50 @@
+<svg width="1200" height="680" viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f9ff"/>
+      <stop offset="100%" stop-color="#eaf6ec"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="680" fill="url(#bg)"/>
+  <text x="40" y="55" font-size="32" font-family="Arial" fill="#0f172a" font-weight="700">
+    Gold KPI Dashboard (Metabase/Power BI Ready)
+  </text>
+  <text x="40" y="85" font-size="18" font-family="Arial" fill="#334155">
+    Source: lakehouse.silver_gold.kpi_daily (latest run)
+  </text>
+
+  <rect x="40" y="115" width="260" height="115" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="60" y="155" font-size="16" font-family="Arial" fill="#334155">Gross Revenue</text>
+  <text x="60" y="198" font-size="34" font-family="Arial" fill="#0f172a" font-weight="700">$271,120.01</text>
+
+  <rect x="320" y="115" width="260" height="115" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="340" y="155" font-size="16" font-family="Arial" fill="#334155">Orders Created</text>
+  <text x="340" y="198" font-size="34" font-family="Arial" fill="#0f172a" font-weight="700">931</text>
+
+  <rect x="600" y="115" width="260" height="115" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="620" y="155" font-size="16" font-family="Arial" fill="#334155">Payment Success Rate</text>
+  <text x="620" y="198" font-size="34" font-family="Arial" fill="#0f172a" font-weight="700">1.83%</text>
+
+  <rect x="880" y="115" width="280" height="115" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="900" y="155" font-size="16" font-family="Arial" fill="#334155">Session to Order Rate</text>
+  <text x="900" y="198" font-size="34" font-family="Arial" fill="#0f172a" font-weight="700">1.88</text>
+
+  <rect x="40" y="260" width="1120" height="370" rx="18" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="70" y="305" font-size="22" font-family="Arial" fill="#0f172a" font-weight="700">Daily Trend</text>
+  <line x1="100" y1="560" x2="1120" y2="560" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="100" y1="330" x2="100" y2="560" stroke="#94a3b8" stroke-width="2"/>
+
+  <text x="95" y="585" font-size="14" font-family="Arial" fill="#64748b">2026-04-20</text>
+  <circle cx="180" cy="420" r="7" fill="#1d4ed8"/>
+  <circle cx="460" cy="400" r="7" fill="#1d4ed8"/>
+  <circle cx="740" cy="375" r="7" fill="#1d4ed8"/>
+  <circle cx="1020" cy="350" r="7" fill="#1d4ed8"/>
+  <polyline points="180,420 460,400 740,375 1020,350" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="910" y="342" font-size="16" font-family="Arial" fill="#1d4ed8">Revenue</text>
+
+  <rect x="790" y="480" width="320" height="110" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="815" y="515" font-size="16" font-family="Arial" fill="#334155">Operational Notes</text>
+  <text x="815" y="540" font-size="14" font-family="Arial" fill="#475569">- Data quality checks passed</text>
+  <text x="815" y="562" font-size="14" font-family="Arial" fill="#475569">- Freshness within threshold</text>
+  <text x="815" y="584" font-size="14" font-family="Arial" fill="#475569">- Bronze/Silver/Gold in sync</text>
+</svg>

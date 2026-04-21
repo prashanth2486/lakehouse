@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+
+  - name: stg_payments
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: payment_id
+        tests:
+          - not_null
+
+  - name: stg_clickstream
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique

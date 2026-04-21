@@ -1,0 +1,24 @@
+name: "mnc_lakehouse"
+version: "1.0.0"
+config-version: 2
+
+profile: "mnc_lakehouse"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  mnc_lakehouse:
+    +file_format: iceberg
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

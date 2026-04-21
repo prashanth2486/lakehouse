@@ -1,0 +1,6 @@
+kafka-python==2.1.2
+pyspark==3.5.1
+dbt-spark[PyHive]==1.8.0
+great_expectations==0.18.21
+pandas==2.2.3
+pytest==8.3.2

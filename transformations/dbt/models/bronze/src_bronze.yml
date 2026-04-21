@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: events_bronze
+        columns:
+          - name: event_id
+            tests:
+              - not_null
+          - name: event_type
+            tests:
+              - not_null
+          - name: event_ts
+            tests:
+              - not_null

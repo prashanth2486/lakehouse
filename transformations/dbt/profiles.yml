@@ -1,0 +1,18 @@
+mnc_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: spark
+      method: session
+      schema: silver
+      threads: 1
+      host: localhost
+      connect_retries: 3
+      connect_timeout: 60
+      server_side_parameters:
+        "spark.sql.defaultCatalog": "lakehouse"
+        "spark.sql.extensions": "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions"
+        "spark.sql.catalog.lakehouse": "org.apache.iceberg.spark.SparkCatalog"
+        "spark.sql.catalog.lakehouse.type": "hadoop"
+        "spark.sql.catalog.lakehouse.warehouse": "{{ env_var('ICEBERG_WAREHOUSE', 'file:///opt/project/mnc-lakehouse/lakehouse/warehouse') }}"
+        "spark.jars.packages": "{{ env_var('ICEBERG_SPARK_PACKAGE', 'org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2') }}"

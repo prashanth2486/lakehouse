@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-quality:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
+      ICEBERG_WAREHOUSE: file://${{ github.workspace }}/lakehouse/warehouse_ci
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt -r orchestration/airflow/requirements.txt
+
+      - name: Lint
+        run: ruff check ingestion lakehouse_spark orchestration/airflow/dags quality scripts spark tests
+
+      - name: Unit tests
+        run: pytest tests -q
+
+      - name: Build Bronze fixture for dbt
+        run: |
+          mkdir -p lakehouse/warehouse_ci
+          python scripts/bootstrap_bronze_fixture.py --messages 300 --event-date "$(date -u +%F)" --batch-id "ci-batch"
+
+      - name: dbt deps
+        run: dbt deps --project-dir transformations/dbt --profiles-dir transformations/dbt
+
+      - name: dbt run
+        run: TARGET_DATE="$(date -u +%F)" dbt run --project-dir transformations/dbt --profiles-dir transformations/dbt --target dev
+
+      - name: dbt test
+        run: TARGET_DATE="$(date -u +%F)" dbt test --project-dir transformations/dbt --profiles-dir transformations/dbt --target dev

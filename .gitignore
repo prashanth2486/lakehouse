@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+lakehouse/landing/*.jsonl
+lakehouse/landing/*
+!lakehouse/landing/.gitkeep
+lakehouse/warehouse/*
+!lakehouse/warehouse/.gitkeep
+transformations/dbt/target/
+transformations/dbt/dbt_packages/
+transformations/dbt/logs/
+monitoring/
+metastore_db/
+derby.log

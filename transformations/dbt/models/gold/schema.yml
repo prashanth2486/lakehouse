@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_order_payments
+    columns:
+      - name: order_event_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+      - name: order_amount
+        tests:
+          - not_null
+
+  - name: kpi_daily
+    columns:
+      - name: event_date
+        tests:
+          - not_null
+          - unique
+      - name: gross_revenue
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+      - name: payment_success_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0 and payment_success_rate <= 1"
